@@ -41,3 +41,11 @@ input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--l
 .regras span{color:#6B5A44;font-size:.9rem}
 .nota{font-size:.95rem}
 footer{text-align:center;padding:1.4rem;color:#6B5A44;font-style:italic}
+
+/* Personalidade onda 3 (16/12/2026): prazo de remédio — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#0f766e22 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:16px}
+button,.botao{border-radius:16px}
+header{border-bottom:4px solid #0f766e}
+table{display:block;max-width:100%;overflow-x:auto}
