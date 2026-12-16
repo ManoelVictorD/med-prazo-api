@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="med-prazo-api: prazos do MED do Pix (80 dias para contestar, análise em até 7 dias, resposta em até 11), checklist de documentos por tipo de golpe e modelo de contestação, com fonte e data.">
+<title>med-prazo-api — o prazo do MED, sem perder o dia</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="selo" aria-hidden="true">§</span>
+    <div>
+      <h1>med-prazo-api</h1>
+      <p>Caiu num golpe no Pix? O relógio do MED já está correndo — saiba exatamente até quando</p>
+    </div>
+  </div>
+  <div class="contadores" aria-label="Resumo das regras">
+    <div><strong>80 dias</strong><span>para contestar</span></div>
+    <div><strong>11 dias</strong><span>resposta do banco</span></div>
+    <div><strong id="contador-tipos">–</strong><span>tipos de golpe</span></div>
+  </div>
+</header>
+
+<div class="faixa" role="note">
+  <strong>Só 13,2% voltou:</strong> de R$ 6,5 bilhões aceitos em contestação
+  (jan–out/2026), apenas 13,2% retornou pelo MED. Quem contesta tarde ou sem
+  documento perde o saldo bloqueável. Esta página calcula os prazos e monta o
+  checklist — <strong>só no seu navegador</strong>, nada é enviado nem gravado.
+</div>
+
+<main>
+  <section class="painel" aria-labelledby="titulo-calculadora">
+    <div class="painel-cabecalho"><h2 id="titulo-calculadora">Seu prazo no MED</h2></div>
+    <div class="atalhos" aria-label="Exemplos rápidos">
+      <button type="button" data-exemplo="advogado">Falso advogado · ontem</button>
+      <button type="button" data-exemplo="loja">Loja falsa · há 60 dias</button>
+      <button type="button" data-exemplo="central">Falsa central · último dia</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label>Data do Pix <input id="data-transacao" type="date" required></label>
+      <label>Valor (R$) <input id="valor" type="number" min="0.01" step="0.01" value="2500" required></label>
+      <label>Tipo de golpe <select id="tipo" required></select></label>
+      <label>Data de hoje (referência) <input id="data-referencia" type="date" required></label>
+      <label>Já contestou em (opcional) <input id="data-contestacao" type="date"></label>
+      <label class="largo">Resumo dos fatos para o modelo (opcional, até 1000 caracteres)
+        <textarea id="resumo" rows="3" maxlength="1000" placeholder="Ex.: recebi WhatsApp de número novo dizendo ser meu advogado e pedindo Pix de custas para liberar o processo."></textarea>
+      </label>
+      <button id="botao-calcular" type="submit">Calcular prazos e checklist</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-resultado">
+    <div class="painel-cabecalho"><h2 id="titulo-resultado">Prazos</h2>
+      <span id="selo-urgencia" class="urgencia"></span></div>
+    <div class="linha-tempo" aria-hidden="true"><div id="barra-tempo"></div></div>
+    <dl class="prazos">
+      <div><dt>Contestar até (80 dias)</dt><dd id="prazo-limite">–</dd></div>
+      <div><dt>Dias restantes</dt><dd id="prazo-restantes">–</dd></div>
+      <div><dt>Análise dos bancos recebedores até (+7 dias)</dt><dd id="prazo-analise">–</dd></div>
+      <div><dt>Resposta de procedência até (+11 dias)</dt><dd id="prazo-resposta">–</dd></div>
+      <div><dt>Contestação detalhada com anexos</dt><dd id="prazo-detalhada">–</dd></div>
+    </dl>
+    <p id="recomendacao" class="recomendacao"></p>
+    <h3>Checklist de documentos <span id="checklist-progresso" class="progresso"></span></h3>
+    <ul id="checklist" class="checklist"></ul>
+    <h3>Modelo de descrição da contestação</h3>
+    <pre id="modelo" class="modelo"></pre>
+    <button id="botao-copiar" type="button">Copiar modelo</button>
+    <span id="copiado" class="progresso" role="status"></span>
+    <h3>Webhook de vencimento (eventos que a API assina)</h3>
+    <pre id="webhook" class="modelo"></pre>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-regras">
+    <div class="painel-cabecalho"><h2 id="titulo-regras">Regras com fonte e data</h2></div>
+    <ul class="regras">
+      <li><strong>80 dias</strong> da transação para pedir a devolução pelo MED. <span>Banco Central — atualização das regras do Pix, 03/09/2026.</span></li>
+      <li><strong>Até 7 dias corridos</strong> de análise dos bancos que receberam o dinheiro. <span>Banco Central — Guia do MED.</span></li>
+      <li><strong>Até 11 dias</strong> da contestação para a instituição informar a procedência e os próximos passos. <span>Banco Central — 03/09/2026.</span></li>
+      <li><strong>01/03/2027:</strong> contestação detalhada com descrição e anexo de documentos no próprio pedido. <span>Banco Central — 03/09/2026.</span></li>
+      <li>A devolução é limitada ao <strong>saldo bloqueável</strong> nas contas rastreadas: contestar no primeiro dia preserva esse saldo.</li>
+    </ul>
+    <p class="nota">Orientação prática, não é o banco nem o Banco Central: a contestação é feita
+    no aplicativo ou no atendimento da sua instituição. API livre em
+    <code>GET /v1/prazos</code>, <code>POST /v1/webhook/vencimento</code> e OpenAPI em
+    <code>/openapi.json</code> — ver o README do repositório.</p>
+  </section>
+</main>
+<footer>med-prazo-api · dados <span id="versao-dados">–</span> · nenhum dado sai desta página</footer>
+<script src="app.js"></script>
+</body>
+</html>

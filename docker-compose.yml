@@ -1,0 +1,13 @@
+services:
+  med-prazo-api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MED_ENV: prod
+      MED_API_KEY: ${MED_API_KEY:?defina MED_API_KEY no ambiente}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

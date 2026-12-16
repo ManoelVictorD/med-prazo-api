@@ -1,0 +1,280 @@
+{
+  "versao_dados": "2026.12.16-1",
+  "atualizado_em": "2026-12-16",
+  "natureza": "regras públicas do MED com fonte e data; checklist e modelo são orientação prática deste projeto, não exigência oficial do Banco Central",
+  "fonte_dor": "Análise de mercado de 14/12/2026: só 13,2% de R$ 6,5 bilhões aceitos em contestação (jan–out/2026) voltou pelo MED; vítima contesta tarde, sem documento e sem saber o prazo de cada etapa.",
+  "metodologia_resumo": "80 dias para contestar da data da transação; análise dos bancos recebedores em até 7 dias corridos; resposta/procedência em até 11 dias da contestação; contestação detalhada com documentos a partir de 01/03/2027.",
+  "regras": [
+    {
+      "id": "contestar-80-dias",
+      "prazo_dias": 80,
+      "descricao": "A vítima tem até 80 dias, contados da data da transação, para pedir a devolução pelo MED.",
+      "fonte": "Banco Central do Brasil — regras do Pix/MED (atualização publicada em 03/09/2026)",
+      "data_fonte": "2026-09-03"
+    },
+    {
+      "id": "analise-7-dias",
+      "prazo_dias": 7,
+      "descricao": "Os bancos que receberam o dinheiro têm até 7 dias corridos para analisar se houve fraude.",
+      "fonte": "Banco Central do Brasil — Guia do MED",
+      "data_fonte": "2026-12-14"
+    },
+    {
+      "id": "resposta-11-dias",
+      "prazo_dias": 11,
+      "descricao": "A instituição tem até 11 dias, da contestação, para informar se o pedido foi considerado procedente e os próximos passos; somadas as etapas, a devolução do saldo bloqueado sai nesse horizonte.",
+      "fonte": "Banco Central do Brasil — regras do Pix/MED (atualização publicada em 03/09/2026)",
+      "data_fonte": "2026-09-03"
+    },
+    {
+      "id": "contestacao-detalhada-2027",
+      "prazo_dias": null,
+      "vigencia": "2027-03-01",
+      "descricao": "A partir de 01/03/2027 a jornada de contestação passa a permitir descrição detalhada do ocorrido e anexo de documentos e comprovantes no próprio pedido.",
+      "fonte": "Banco Central do Brasil — atualização das regras do Pix publicada em 03/09/2026",
+      "data_fonte": "2026-09-03"
+    },
+    {
+      "id": "devolucao-saldo-bloqueado",
+      "prazo_dias": null,
+      "descricao": "A devolução é limitada ao saldo que ainda estiver bloqueável nas contas rastreadas; contestar no primeiro dia é o que preserva esse saldo.",
+      "fonte": "Banco Central do Brasil — Guia do MED",
+      "data_fonte": "2026-12-14"
+    }
+  ],
+  "documentos_base": [
+    {
+      "item": "Comprovante do Pix contestado (data, hora, valor, chave e nome de quem recebeu)",
+      "obrigatorio": true,
+      "porque": "É a transação que o MED vai rastrear; sem ela não há o que bloquear."
+    },
+    {
+      "item": "Print do extrato mostrando a saída do valor",
+      "obrigatorio": true,
+      "porque": "Confirma o débito e o horário exato para casar com o registro do banco."
+    },
+    {
+      "item": "Linha do tempo escrita: como o contato começou, o que foi prometido e quando percebeu o golpe",
+      "obrigatorio": true,
+      "porque": "A análise compara o seu relato com o padrão do golpe; fato com hora vale mais que resumo genérico."
+    },
+    {
+      "item": "Prints das conversas com número/perfil visível, sem recortar o topo",
+      "obrigatorio": true,
+      "porque": "Mostra quem pediu o dinheiro e o roteiro usado; recorte sem identificação enfraquece a prova."
+    },
+    {
+      "item": "Protocolo de atendimento do banco, se já ligou ou foi à agência",
+      "obrigatorio": false,
+      "porque": "Liga a contestação ao atendimento anterior e evita recomeçar do zero."
+    },
+    {
+      "item": "Boletim de ocorrência, se já registrou",
+      "obrigatorio": false,
+      "porque": "Reforça o caso, mas a abertura do MED não deve esperar o boletim."
+    }
+  ],
+  "tipos_golpe": [
+    {
+      "slug": "falso-advogado",
+      "nome": "Falso advogado / falsa custas",
+      "descricao": "Alguém se passa pelo advogado ou pelo tribunal, cita processo real e pede Pix de custas para liberar valor.",
+      "checklist": [
+        {
+          "item": "Número que chamou e foto de perfil usada",
+          "obrigatorio": true,
+          "porque": "Prova a troca de número, marca clássica desse roteiro."
+        },
+        {
+          "item": "Mensagem que pede Pix de custas, taxa ou liberação",
+          "obrigatorio": true,
+          "porque": "Justiça não libera valor mediante Pix de custas; o pedido é o golpe."
+        },
+        {
+          "item": "Número do processo citado pelo golpista",
+          "obrigatorio": false,
+          "porque": "Mostra que ele usou dado real para parecer legítimo."
+        },
+        {
+          "item": "Confirmação no número antigo do advogado ou no canal oficial do tribunal",
+          "obrigatorio": true,
+          "porque": "Separa o contato verdadeiro do falso e documenta a verificação."
+        },
+        {
+          "item": "Gravação ou print de videochamada, se houve falsa audiência",
+          "obrigatorio": false,
+          "porque": "Audiência falsa pedindo senha ou biometria é prova forte do roteiro."
+        }
+      ]
+    },
+    {
+      "slug": "loja-falsa",
+      "nome": "Loja falsa / compra que nunca chega",
+      "descricao": "Loja ou perfil falso vende produto, recebe por Pix e some ou manda item totalmente diferente.",
+      "checklist": [
+        {
+          "item": "Print do anúncio e da página da loja com preço e promessa de entrega",
+          "obrigatorio": true,
+          "porque": "Mostra a oferta que induziu o pagamento."
+        },
+        {
+          "item": "Link/URL e @ do perfil vendedor",
+          "obrigatorio": true,
+          "porque": "Identifica o canal do golpe para o banco e para denúncia da página."
+        },
+        {
+          "item": "Conversa de negociação e promessa de prazo",
+          "obrigatorio": true,
+          "porque": "Comprova que houve compra combinada, não transferência voluntária sem contexto."
+        },
+        {
+          "item": "Comprovante de que nada foi entregue ou foto do item diferente recebido",
+          "obrigatorio": true,
+          "porque": "Não entrega ou entrega divergente é o fato central da contestação."
+        },
+        {
+          "item": "Consulta do CNPJ/chave Pix em nome de quem recebeu",
+          "obrigatorio": false,
+          "porque": "Nome divergente da loja reforça a fraude."
+        }
+      ]
+    },
+    {
+      "slug": "falsa-central",
+      "nome": "Falsa central do banco",
+      "descricao": "Ligação ou mensagem se passando pelo banco pede Pix para conta segura, código ou instalação de aplicativo.",
+      "checklist": [
+        {
+          "item": "Número que ligou e horário da chamada (print do registro)",
+          "obrigatorio": true,
+          "porque": "Banco não pede Pix para conta segura; o registro prova o contato."
+        },
+        {
+          "item": "O que foi pedido: Pix, código, senha ou aplicativo de acesso remoto",
+          "obrigatorio": true,
+          "porque": "O pedido em si caracteriza a engenharia social."
+        },
+        {
+          "item": "Nome falso do atendente e protocolo falso citado",
+          "obrigatorio": false,
+          "porque": "Ajuda o banco a reconhecer o roteiro e outros casos iguais."
+        },
+        {
+          "item": "Print de SMS/e-mail falso que acompanhou a ligação",
+          "obrigatorio": false,
+          "porque": "Mensagem com link falso completa a cadeia da prova."
+        }
+      ]
+    },
+    {
+      "slug": "falso-familiar",
+      "nome": "Falso familiar / WhatsApp clonado",
+      "descricao": "Número novo dizendo ser filho ou parente pede Pix urgente.",
+      "checklist": [
+        {
+          "item": "Número novo que pediu o dinheiro e foto usada",
+          "obrigatorio": true,
+          "porque": "Mostra a identidade trocada."
+        },
+        {
+          "item": "Conversa completa com o pedido de urgência",
+          "obrigatorio": true,
+          "porque": "Urgência e segredo são a assinatura desse golpe."
+        },
+        {
+          "item": "Confirmação com o familiar no número antigo",
+          "obrigatorio": true,
+          "porque": "Documenta que a pessoa real não pediu nada."
+        }
+      ]
+    },
+    {
+      "slug": "investimento-falso",
+      "nome": "Investimento falso / falsa plataforma",
+      "descricao": "Promessa de retorno alto e rápido; saque sempre exige nova taxa.",
+      "checklist": [
+        {
+          "item": "Print da plataforma/app com saldo prometido",
+          "obrigatorio": true,
+          "porque": "Mostra o rendimento fictício que sustentou o golpe."
+        },
+        {
+          "item": "Conversas com o suposto consultor e promessas de retorno",
+          "obrigatorio": true,
+          "porque": "Promessa garantida de lucro é o roteiro."
+        },
+        {
+          "item": "Comprovantes de todos os Pix feitos, inclusive taxas de saque",
+          "obrigatorio": true,
+          "porque": "Cada transação tem seu prazo de 80 dias; liste todas."
+        },
+        {
+          "item": "Pedido de taxa para liberar saque",
+          "obrigatorio": false,
+          "porque": "Taxa para sacar é a etapa final clássica."
+        }
+      ]
+    },
+    {
+      "slug": "boleto-ou-cobranca-falsa",
+      "nome": "Boleto / cobrança falsa",
+      "descricao": "Cobrança falsa de conta conhecida com QR Pix ou código adulterado.",
+      "checklist": [
+        {
+          "item": "Boleto/cobrança falsa recebida (PDF ou print)",
+          "obrigatorio": true,
+          "porque": "É o documento adulterado que induziu o pagamento."
+        },
+        {
+          "item": "Canal por onde chegou (e-mail, WhatsApp, correio)",
+          "obrigatorio": true,
+          "porque": "Mostra a origem e ajuda a alertar outros."
+        },
+        {
+          "item": "Cobrança verdadeira da empresa, se tiver",
+          "obrigatorio": false,
+          "porque": "A comparação evidencia a adulteração do recebedor."
+        }
+      ]
+    },
+    {
+      "slug": "coacao-ou-roubo",
+      "nome": "Coação, roubo ou celular tomado",
+      "descricao": "Pix feito sob ameaça ou depois do roubo do aparelho.",
+      "checklist": [
+        {
+          "item": "Boletim de ocorrência com data e hora",
+          "obrigatorio": true,
+          "porque": "Nesse tipo, o BO ancora a linha do tempo do crime."
+        },
+        {
+          "item": "Horário do roubo/coação e das transações",
+          "obrigatorio": true,
+          "porque": "Transação logo após o fato sustenta a contestação."
+        },
+        {
+          "item": "Registro de bloqueio do aparelho e da linha",
+          "obrigatorio": false,
+          "porque": "Mostra a reação imediata e limita novas perdas."
+        }
+      ]
+    },
+    {
+      "slug": "outro",
+      "nome": "Outro golpe / não sei classificar",
+      "descricao": "Qualquer outra fraude, golpe ou falha operacional com Pix.",
+      "checklist": [
+        {
+          "item": "Descrição detalhada do roteiro, passo a passo",
+          "obrigatorio": true,
+          "porque": "Sem tipo definido, o relato detalhado é a prova principal."
+        },
+        {
+          "item": "Todo material recebido do golpista: links, perfis, números e arquivos",
+          "obrigatorio": true,
+          "porque": "Cada identificador ajuda o rastreio e a denúncia."
+        }
+      ]
+    }
+  ]
+}
