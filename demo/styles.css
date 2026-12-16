@@ -49,3 +49,5 @@ section,article,.card,.cartao{border-radius:16px}
 button,.botao{border-radius:16px}
 header{border-bottom:4px solid #0f766e}
 table{display:block;max-width:100%;overflow-x:auto}
+section,article,main{max-width:100%;overflow-x:auto}
+*{min-width:0}
