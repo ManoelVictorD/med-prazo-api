@@ -1,0 +1,15 @@
+{
+  "status": "dentro_do_prazo",
+  "chaves": [
+    "aviso",
+    "checklist_documentos",
+    "modelo_descricao_contestacao",
+    "natureza",
+    "prazos",
+    "recomendacao",
+    "regras_aplicadas",
+    "transacao",
+    "versao_dados",
+    "webhook_vencimento"
+  ]
+}

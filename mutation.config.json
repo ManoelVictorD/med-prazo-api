@@ -1,0 +1,50 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "urgencia-7-dias",
+      "arquivo": "src/med_prazo_api/core/med.py",
+      "de": "elif dias_restantes <= 7:",
+      "para": "elif dias_restantes < 7:",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_med.py::test_urgencia_por_dias_restantes"
+      ]
+    },
+    {
+      "nome": "valor-minimo",
+      "arquivo": "src/med_prazo_api/core/med.py",
+      "de": "if not (1 <= valor_centavos <= VALOR_MAX_CENTAVOS):",
+      "para": "if not (0 <= valor_centavos <= VALOR_MAX_CENTAVOS):",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_med.py::test_entrada_invalida_recusada"
+      ]
+    },
+    {
+      "nome": "formatar-brl-divisor",
+      "arquivo": "src/med_prazo_api/core/med.py",
+      "de": "reais, centavos = divmod(valor_centavos, 100)",
+      "para": "reais, centavos = divmod(valor_centavos, 10)",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_med.py::test_formatar_brl"
+      ]
+    }
+  ]
+}
