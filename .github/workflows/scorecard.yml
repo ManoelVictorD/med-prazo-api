@@ -43,6 +43,6 @@ jobs:
           # necessário para o upload SARIF abaixo. Os resultados vão
           # para o code scanning do repositório, que é o que importa.
           publish_results: false
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           sarif_file: scorecard-results.sarif

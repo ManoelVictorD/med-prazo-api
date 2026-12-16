@@ -69,13 +69,6 @@ Ver [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md). Resumo:
 revogar `MED_API_KEY`/`MED_WEBHOOK_SECRET`, publicar correção com
 changelog e avisar pelo SECURITY.md (PVR/e-mail).
 
-## Canary token (A49) — ressalva registrada
+## Canary token (A49)
 
-A geração do canary (tipo web, canarytokens.org) foi tentada uma vez em
-16/12/2026, na construção deste repositório, e a sessão de construção
-encerrou sem retorno confirmado da geração: nenhuma URL foi obtida,
-nenhuma URL de outro repositório foi reutilizada e nenhuma foi inventada.
-O plantio fica como pendência nomeada do mantenedor: gerar o token tipo web
-para este repositório e registrar a URL https aqui e no README, sem nunca
-acessá-la. A trava `canary-trava` no CI falha se sumirem tanto a URL quanto
-esta ressalva.
+- **Canary token (A49) plantado em 16/12/2026:** https://hijmi1tv0exh6uwz9g0qm3wlg.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.

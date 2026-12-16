@@ -153,16 +153,9 @@ Gitleaks, TruffleHog, Semgrep, CodeQL (security-extended), Trivy
 pre-commit, console silencioso (A39), trava do canário (A49) e uptime
 horário. Actions fixadas por SHA com `actions.lock` (transitivas incluídas).
 
-## Canary token (A49) — ressalva registrada
+## Canary token (A49)
 
-A geração do canary (tipo web, canarytokens.org) foi tentada uma vez em
-16/12/2026, na construção deste repositório, e a sessão de construção
-encerrou sem retorno confirmado da geração: nenhuma URL foi obtida,
-nenhuma URL de outro repositório foi reutilizada e nenhuma foi inventada.
-O plantio fica como pendência nomeada do mantenedor: gerar o token tipo web
-para este repositório e registrar a URL https aqui e no THREAT-MODEL.md,
-sem nunca acessá-la. A trava `canary-trava` no CI falha se sumirem tanto a
-URL quanto esta ressalva.
+- **Canary token (A49) plantado em 16/12/2026:** https://hijmi1tv0exh6uwz9g0qm3wlg.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Fontes (consultadas em 16/12/2026)
 
