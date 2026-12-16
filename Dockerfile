@@ -37,7 +37,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # usado em runtime.
 RUN apk update \
     && apk upgrade --no-cache \
-    && pip install --no-cache-dir --upgrade pip setuptools \
+    && pip install --no-cache-dir --upgrade pip==26.3.1 setuptools==84.2.1 \
     && rm -rf /usr/local/lib/python3.12/ensurepip/_bundled \
     && find /usr/local/lib/python3.12/site-packages -name "bom.cdx.json" -delete
 

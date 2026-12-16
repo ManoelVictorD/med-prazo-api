@@ -55,7 +55,7 @@ curl "https://SEU-HOST/v1/prazos?data_transacao=2026-12-10&valor_centavos=250000
 | `GET /v1/metodologia` | Como calcula, privacidade, versão dos dados |
 | `POST /v1/webhook/vencimento` | Eventos de vencimento (30/7/1/0 dias) com corpo canônico e assinatura HMAC |
 | `POST /v1/webhook/validar` | Valida `X-Med-Assinatura` (`t=<unix>,v1=<hmac>`, tolerância de 5 min) |
-| `GET /openapi.json` · `GET /docs` · `GET /health` | OpenAPI, Swagger UI, saúde |
+| `GET /openapi.json` · `GET /docs` · `GET /health` | OpenAPI e Swagger UI (desligados por padrão em produção; ligue com `MED_DOCS=true`), saúde |
 
 Tipos de golpe: `falso-advogado`, `loja-falsa`, `falsa-central`,
 `falso-familiar`, `investimento-falso`, `boleto-ou-cobranca-falsa`,
@@ -122,7 +122,7 @@ docker compose up --build
 Configuração por ambiente (ver `.env.example`): `MED_API_KEY` (obrigatória
 em `MED_ENV=prod` — fail-closed; quando definida, prazos e webhook exigem o
 header `X-API-Key`), `MED_WEBHOOK_SECRET` (assinatura do webhook),
-`MED_RATE_LIMIT_PER_MINUTE`, `MED_MAX_BODY_BYTES`, `MED_DOCS`, `MED_DADOS`
+`MED_RATE_LIMIT_PER_MINUTE`, `MED_MAX_BODY_BYTES`, `MED_DOCS` (sem a flag: ligado fora de produção, desligado em `MED_ENV=prod`), `MED_DADOS`
 (caminho alternativo do JSON de regras).
 
 ## Arquitetura

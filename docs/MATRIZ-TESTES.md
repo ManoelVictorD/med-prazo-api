@@ -10,7 +10,7 @@ do programa (40 camadas) e baseline v2.24.
 | 1 | Unidade | Suíte pytest (motor, API, CLI, demo, adversarial, webhook) em CI bloqueante |
 | 2 | Componente | Motor isolado testado por função (prazos, urgência, checklist, assinatura) sem HTTP |
 | 3 | Integração | API + núcleo + dados embarcados via TestClient; CLI sobre o mesmo núcleo |
-| 4 | Contrato/API | OpenAPI publicado e testado (`/openapi.json` com as rotas); GET≡POST cobrado por teste |
+| 4 | Contrato/API | OpenAPI testado com docs ligados (`/openapi.json` com as rotas) e desligados por padrão em produção (`MED_DOCS`); GET≡POST cobrado por teste |
 | 5 | Sistema | Fluxo completo: CLI e API devolvem o mesmo limite 2027-02-28 do cenário falso-advogado |
 | 6 | E2E/UI | Demo no Chromium headless (console_check) clicando cenários e calculando |
 | 7 | Acessibilidade | HTML semântico, labels ligados aos campos, foco visível, contraste tinta/creme; GAP nomeado: auditoria axe automatizada — dono mantenedor, prazo próximo ciclo |
@@ -18,7 +18,7 @@ do programa (40 camadas) e baseline v2.24.
 | 9 | Performance | Motor O(1) sem I/O por consulta; demo estática sem recursos externos |
 | 10 | Carga | Rate limit por IP testado (429); sem estado compartilhado além do balde de limite |
 | 11 | Estresse | Tetos de corpo (413), faixas fechadas de entrada e faixas de valor/data e teto de resumo testados |
-| 12 | Soak | N/A parcial: processo sem estado nem vazamento por desenho; balde do rate limit expira em 60 s |
+| 12 | Soak | Rate limit com teto de baldes e eviction de expirados/LRU testados (`test_rate_limit_teto_de_baldes`); sem estado além disso |
 | 13 | Spike | Rate limit absorve pico súbito com 429 e recuperação automática |
 | 14 | Segurança SAST | Semgrep + CodeQL security-extended bloqueantes no CI |
 | 15 | Segurança DAST | ZAP baseline semanal/no push contra a demo publicada (gate em HIGH) |

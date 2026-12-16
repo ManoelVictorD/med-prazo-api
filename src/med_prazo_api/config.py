@@ -17,6 +17,15 @@ def _inteiro(nome: str, padrao: int, minimo: int, maximo: int) -> int:
     return max(minimo, min(maximo, valor))
 
 
+def _docs(ambiente: str) -> bool:
+    """MED_DOCS explícito manda; sem a flag, /docs e OpenAPI nascem
+    desligados em produção e ligados fora dela (auditoria 16/12)."""
+    bruto = os.environ.get("MED_DOCS")
+    if bruto is not None:
+        return bruto.strip().lower() == "true"
+    return ambiente != "prod"
+
+
 @dataclass(frozen=True)
 class Config:
     ambiente: str = "dev"
@@ -40,5 +49,5 @@ class Config:
             webhook_secret=os.environ.get("MED_WEBHOOK_SECRET", "").strip(),
             rate_limit_por_minuto=_inteiro("MED_RATE_LIMIT_PER_MINUTE", 120, 1, 10_000),
             max_body_bytes=_inteiro("MED_MAX_BODY_BYTES", 65_536, 1_024, 1_048_576),
-            docs=os.environ.get("MED_DOCS", "true").strip().lower() == "true",
+            docs=_docs(ambiente),
         )

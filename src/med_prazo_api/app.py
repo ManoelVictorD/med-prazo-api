@@ -11,7 +11,7 @@ from __future__ import annotations
 import hmac
 import json
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, deque
 from datetime import date
 from threading import Lock
 from typing import Any
@@ -63,17 +63,45 @@ _SCHEMA_PRAZOS = {
 
 
 class RateLimit:
-    def __init__(self, por_minuto: int) -> None:
+    """Janela deslizante de 60 s por chave, com memória limitada.
+
+    Auditoria 16/12: o balde de um IP nunca era removido — rotação de
+    IPs (IPv6) fazia o dicionário crescer sem teto. Agora há teto de
+    baldes (`max_baldes`): ao estourar, primeiro saem os baldes cujas
+    marcas já expiraram; persistindo o teto, sai o balde menos
+    recentemente usado. Memória é O(max_baldes), nunca O(IPs vistos).
+    """
+
+    def __init__(self, por_minuto: int, max_baldes: int = 10_000) -> None:
         self.limite = por_minuto
-        self._baldes: dict[str, deque[float]] = defaultdict(deque)
+        self.max_baldes = max(1, max_baldes)
+        self._baldes: OrderedDict[str, deque[float]] = OrderedDict()
         self._lock = Lock()
+
+    def _expirar(self, balde: deque[float], agora: float) -> None:
+        while balde and agora - balde[0] > 60:
+            balde.popleft()
+
+    def _podar(self, agora: float) -> None:
+        for chave in list(self._baldes):
+            self._expirar(self._baldes[chave], agora)
+            if not self._baldes[chave]:
+                del self._baldes[chave]
+        while len(self._baldes) >= self.max_baldes:
+            self._baldes.popitem(last=False)
 
     def permitir(self, chave: str) -> bool:
         agora = time.monotonic()
         with self._lock:
-            balde = self._baldes[chave]
-            while balde and agora - balde[0] > 60:
-                balde.popleft()
+            balde = self._baldes.get(chave)
+            if balde is None:
+                if len(self._baldes) >= self.max_baldes:
+                    self._podar(agora)
+                balde = deque()
+                self._baldes[chave] = balde
+            else:
+                self._baldes.move_to_end(chave)
+                self._expirar(balde, agora)
             if len(balde) >= self.limite:
                 return False
             balde.append(agora)
@@ -195,7 +223,7 @@ def create_app(config: Config | None = None) -> FastAPI:
                 "GET /v1/metodologia",
                 "POST /v1/webhook/vencimento (eventos assinados de vencimento)",
                 "POST /v1/webhook/validar (valida X-Med-Assinatura)",
-                "GET /openapi.json",
+                *(["GET /openapi.json"] if cfg.docs else []),
                 "GET /health",
             ],
             "versao_dados": meta["versao_dados"],

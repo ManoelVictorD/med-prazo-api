@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from med_prazo_api.app import create_app
+from med_prazo_api.app import RateLimit, create_app
 from med_prazo_api.config import Config
 
 PEDIDO = {
@@ -131,3 +131,50 @@ def test_webhook_sem_segredo_declara(cliente):
         ).status_code
         == 503
     )
+
+
+def test_docs_desligados_por_padrao_em_prod(monkeypatch):
+    monkeypatch.setenv("MED_ENV", "prod")
+    monkeypatch.setenv("MED_API_KEY", "chave-de-teste")
+    monkeypatch.delenv("MED_DOCS", raising=False)
+    cfg = Config.do_ambiente()
+    assert cfg.docs is False
+    cliente = TestClient(create_app(cfg))
+    assert cliente.get("/docs").status_code == 404
+    assert cliente.get("/openapi.json").status_code == 404
+    assert "GET /openapi.json" not in cliente.get("/").json()["endpoints"]
+
+
+def test_docs_ligados_com_flag_explicita_em_prod(monkeypatch):
+    monkeypatch.setenv("MED_ENV", "prod")
+    monkeypatch.setenv("MED_API_KEY", "chave-de-teste")
+    monkeypatch.setenv("MED_DOCS", "true")
+    assert Config.do_ambiente().docs is True
+
+
+def test_docs_ligados_por_padrao_fora_de_prod(monkeypatch):
+    monkeypatch.setenv("MED_ENV", "dev")
+    monkeypatch.delenv("MED_DOCS", raising=False)
+    assert Config.do_ambiente().docs is True
+    monkeypatch.setenv("MED_DOCS", "false")
+    assert Config.do_ambiente().docs is False
+
+
+def test_rate_limit_teto_de_baldes():
+    limite = RateLimit(por_minuto=120, max_baldes=50)
+    for i in range(500):
+        assert limite.permitir(f"203.0.113.{i}") is True
+    assert len(limite._baldes) <= 50
+
+
+def test_rate_limit_expira_e_remove_balde():
+    limite = RateLimit(por_minuto=1, max_baldes=2)
+    assert limite.permitir("a") is True
+    assert limite.permitir("a") is False
+    # envelhece as marcas para além da janela de 60 s
+    for balde in limite._baldes.values():
+        for j in range(len(balde)):
+            balde[j] -= 61
+    assert limite.permitir("b") is True
+    assert limite.permitir("c") is True
+    assert "a" not in limite._baldes

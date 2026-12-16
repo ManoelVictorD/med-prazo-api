@@ -1,6 +1,7 @@
 # Trava do canário (A49/A56, regra 39): o README e o THREAT-MODEL têm
-# que carregar a URL https do canary token — ou, enquanto a geração
-# estiver travada, a ressalva registrada nomeada nos dois arquivos.
+# que carregar a URL https do canary token, idêntica nos dois. Trava
+# ESTRITA (auditoria 16/12): ressalva registrada NÃO passa — sem a URL,
+# o job falha até o plantio do canário.
 # Verificação só por leitura dos arquivos: a URL do canário NUNCA é
 # acessada por esta trava (acessar dispararia o alarme).
 name: Canary trava (A49)
@@ -33,10 +34,5 @@ jobs:
             echo "A49 OK: URL do canário presente e idêntica no README e no THREAT-MODEL (não acessada)."
             exit 0
           fi
-          if grep -q "Canary token (A49) — ressalva registrada" README.md \
-             && grep -q "Canary token (A49) — ressalva registrada" THREAT-MODEL.md; then
-            echo "::warning::A49 com ressalva registrada: geração travada, plantio pendente nomeado no README e no THREAT-MODEL."
-            exit 0
-          fi
-          echo "::error::A49: sem URL do canário e sem ressalva registrada no README + THREAT-MODEL."
+          echo "::error::A49: URL https do canário ausente ou divergente no README + THREAT-MODEL — ressalva não passa nesta trava."
           exit 1
