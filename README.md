@@ -174,3 +174,7 @@ horário. Actions fixadas por SHA com `actions.lock` (transitivas incluídas).
 
 MIT — ver [LICENSE](LICENSE). Projeto independente, sem vínculo com o
 Banco Central, bancos ou instituições de pagamento.
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/stuff/terms/t97gx3k41batvy4rj6p3h36zw/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

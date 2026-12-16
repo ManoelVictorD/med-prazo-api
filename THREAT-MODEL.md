@@ -72,3 +72,6 @@ changelog e avisar pelo SECURITY.md (PVR/e-mail).
 ## Canary token (A49)
 
 - **Canary token (A49) plantado em 16/12/2026:** https://hijmi1tv0exh6uwz9g0qm3wlg.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/stuff/terms/t97gx3k41batvy4rj6p3h36zw/submit.aspx (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
