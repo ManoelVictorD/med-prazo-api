@@ -17,6 +17,37 @@ def _inteiro(nome: str, padrao: int, minimo: int, maximo: int) -> int:
     return max(minimo, min(maximo, valor))
 
 
+# Allowlist de ambientes (parecer ESP-11 17/12): apelido de produção nunca
+# pode cair no caminho "dev" por não ser o literal "prod" — MED_ENV=production
+# subia sem chave e com /docs. Valor fora da allowlist não sobe (fail-closed).
+AMBIENTES_PRODUCAO = frozenset({"prod", "production", "producao", "produção", "prd", "live"})
+AMBIENTES_DEV = frozenset(
+    {
+        "dev",
+        "development",
+        "desenvolvimento",
+        "test",
+        "teste",
+        "local",
+        "staging",
+        "homologacao",
+        "homologação",
+    }
+)
+
+
+def _normalizar_ambiente(bruto: str) -> str:
+    ambiente = bruto.strip().lower()
+    if ambiente in AMBIENTES_PRODUCAO:
+        return "prod"
+    if ambiente in AMBIENTES_DEV:
+        return ambiente
+    raise RuntimeError(
+        f"MED_ENV={bruto!r} fora da allowlist {sorted(AMBIENTES_PRODUCAO | AMBIENTES_DEV)} "
+        "(fail-closed: ambiente desconhecido não sobe)."
+    )
+
+
 def _docs(ambiente: str) -> bool:
     """MED_DOCS explícito manda; sem a flag, /docs e OpenAPI nascem
     desligados em produção e ligados fora dela (auditoria 16/12)."""
@@ -37,11 +68,12 @@ class Config:
 
     @classmethod
     def do_ambiente(cls) -> Config:
-        ambiente = os.environ.get("MED_ENV", "dev").strip().lower()
+        ambiente = _normalizar_ambiente(os.environ.get("MED_ENV", "dev"))
         api_key = os.environ.get("MED_API_KEY", "").strip()
         if ambiente == "prod" and not api_key:
             raise RuntimeError(
-                "MED_ENV=prod exige MED_API_KEY (fail-closed: API pública sem chave não sobe)."
+                "MED_ENV de produção exige MED_API_KEY "
+                "(fail-closed: API pública sem chave não sobe)."
             )
         return cls(
             ambiente=ambiente,
