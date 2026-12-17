@@ -1,0 +1,32 @@
+{
+  "dir": "demo",
+  "base": "/",
+  "toolsDir": "tools-qa",
+  "entry": "index.html",
+  "keyText": "MED",
+  "estados": {
+    "carregando": {
+      "delay": "**/demo-data.json"
+    },
+    "vazio": {
+      "steps": [
+        {
+          "evaluate": "() => { const d=new Date(Date.now()-100*86400000); document.getElementById('data-transacao').value=d.toISOString().slice(0,10); document.getElementById('formulario').requestSubmit(); }"
+        },
+        {
+          "waitMs": 300
+        }
+      ],
+      "assertText": "Sem eventos futuros"
+    },
+    "erro": {
+      "abort": "**/demo-data.json",
+      "assertText": "Erro: não foi possível carregar os dados do MED"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}

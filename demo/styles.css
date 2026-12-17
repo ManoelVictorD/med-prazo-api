@@ -51,3 +51,9 @@ header{border-bottom:4px solid #0f766e}
 table{display:block;max-width:100%;overflow-x:auto}
 section,article,main{max-width:100%;overflow-x:auto}
 *{min-width:0}
+
+/* Estados da UI (A95): carregando com skeleton de prazo, erro com recuperação. */
+.estado-carregando{font-weight:700}
+.estado-carregando::after{content:"";display:block;height:12px;margin-top:8px;border-radius:6px;background:linear-gradient(90deg,#e0e7ff 25%,#fef3c7 50%,#e0e7ff 75%);background-size:200% 100%;animation:brilho-med 1.4s ease-in-out infinite}
+@keyframes brilho-med{from{background-position:120% 0}to{background-position:-80% 0}}
+@media (prefers-reduced-motion: reduce){.estado-carregando::after{animation:none}}

@@ -73,6 +73,7 @@ function calcular() {
   itens.forEach((item) => {
     const li = document.createElement("li");
     const caixa = document.createElement("input"); caixa.type = "checkbox";
+    caixa.setAttribute("aria-label", "Marcar como reunido: " + item.item);
     caixa.addEventListener("change", atualizarProgresso);
     const texto = document.createElement("span");
     const titulo = document.createElement("strong"); titulo.textContent = item.item;
@@ -127,8 +128,24 @@ function exemplo(nome) {
 }
 
 async function iniciar() {
-  const resposta = await fetch("demo-data.json");
-  dados = await resposta.json();
+  const erro = $("erro");
+  const carregando = document.createElement("p");
+  carregando.className = "estado-carregando";
+  carregando.dataset.estado = "carregando";
+  carregando.setAttribute("role", "status");
+  carregando.setAttribute("aria-busy", "true");
+  carregando.textContent = "Carregando os prazos do MED…";
+  erro.before(carregando);
+  try {
+    const resposta = await fetch("demo-data.json");
+    if (!resposta.ok) throw new Error("dados indisponíveis");
+    dados = await resposta.json();
+  } catch {
+    carregando.remove();
+    erro.textContent = "Erro: não foi possível carregar os dados do MED. Nenhum prazo é afirmado sem a base — recarregue a página para tentar de novo.";
+    return;
+  }
+  carregando.remove();
   $("versao-dados").textContent = dados.versao_dados;
   $("contador-tipos").textContent = String(dados.tipos_golpe.length);
   const seletor = $("tipo");
