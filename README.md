@@ -174,3 +174,11 @@ horário. Actions fixadas por SHA com `actions.lock` (transitivas incluídas).
 
 MIT — ver [LICENSE](LICENSE). Projeto independente, sem vínculo com o
 Banco Central, bancos ou instituições de pagamento.
+
+## Como usar
+
+```bash
+python3 -m pip install -r requirements.txt  # quando houver
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

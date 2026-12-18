@@ -2,15 +2,30 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="med-prazo-api: prazos do MED do Pix (80 dias para contestar, análise em até 7 dias, resposta em até 11), checklist de documentos por tipo de golpe e modelo de contestação, com fonte e data.">
 <title>med-prazo-api — o prazo do MED, sem perder o dia</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img,video,canvas,svg{max-width:100%}
+@media (max-width:640px){table{display:block;overflow-x:auto}}
+</style>
+<meta property="og:title" content="med-prazo-api §">
+<meta property="og:description" content="med-prazo-api §">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="marca">
     <span class="selo" aria-hidden="true">§</span>
@@ -33,7 +48,7 @@
   checklist — <strong>só no seu navegador</strong>, nada é enviado nem gravado.
 </div>
 
-<main>
+<main id="conteudo">
   <section class="painel" aria-labelledby="titulo-calculadora">
     <div class="painel-cabecalho"><h2 id="titulo-calculadora">Seu prazo no MED</h2></div>
     <div class="atalhos" aria-label="Exemplos rápidos">
@@ -94,5 +109,6 @@
 </main>
 <footer>med-prazo-api · dados <span id="versao-dados">–</span> · nenhum dado sai desta página</footer>
 <script src="app.js"></script>
+<div class="sr-only" aria-live="polite" id="avisos"></div>
 </body>
 </html>
