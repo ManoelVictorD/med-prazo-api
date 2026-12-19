@@ -18,6 +18,10 @@ pessoal persistido.
 (calculadora no navegador com checklist marcável e modelo copiável —
 nada sai da página)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-1440.png)
+
 ## Exemplo
 
 Pix de R$ 2.500,00 em 10/12/2026, golpe do falso advogado, consultando em
