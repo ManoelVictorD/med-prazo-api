@@ -160,7 +160,6 @@ def create_app(config: Config | None = None) -> FastAPI:
         resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
         return resposta
 
-
     @app.middleware("http")
     async def observabilidade(request: Request, call_next):  # noqa: ANN001
         """Request-id + log JSON sem PII + métricas RED (ESP-05/20)."""

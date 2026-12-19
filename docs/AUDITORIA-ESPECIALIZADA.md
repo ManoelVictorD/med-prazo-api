@@ -48,3 +48,17 @@ Correção das classes `wf-codeql-linguagens` e `gh-workflows-ativos` da auditor
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+## Onda H2 — fechamento auditoria 2026-12-19
+
+Causa do CI vermelho no HEAD `22c4cd9`: `ruff format --check` reprovou
+`src/med_prazo_api/app.py` (linha em branco duplicada antes do middleware
+de observabilidade). Correcao: formatacao aplicada, sem mudanca de
+comportamento e sem enfraquecer gate.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-06 Back-end/seguranca | PASSA | Diff so de formatacao; `ruff check` ja passava no run falhado |
+| AUD-09 Cetico | PASSA | Log do job falhado lido; causa nomeada e corrigida na mesma passada |
+
+AUD PASSA — Onda H2, 2026-12-19.
