@@ -13,8 +13,8 @@ do programa (40 camadas) e baseline v2.24.
 | 4 | Contrato/API | OpenAPI testado com docs ligados (`/openapi.json` com as rotas) e desligados por padrão em produção (`MED_DOCS`); GET≡POST cobrado por teste |
 | 5 | Sistema | Fluxo completo: CLI e API devolvem o mesmo limite 2027-02-28 do cenário falso-advogado |
 | 6 | E2E/UI | Demo no Chromium headless (console_check) clicando cenários e calculando |
-| 7 | Acessibilidade | HTML semântico, labels ligados aos campos, foco visível, contraste tinta/creme; GAP nomeado: auditoria axe automatizada — dono mantenedor, prazo próximo ciclo |
-| 8 | Visual/regressão | Identidade conferida por teste (paleta própria); GAP nomeado: screenshot diff — dono mantenedor, prazo próximo ciclo |
+| 7 | Acessibilidade | axe-core automatizado no job `qa-visual` do CI (`scripts/qa-visual.mjs`, teto 0 violações critical/serious em `scripts/qa-visual.json`, 3 viewports 1440/768/390), além de HTML semântico, labels e foco visível (ESP-14, 22/12/2026) |
+| 8 | Visual/regressão | Screenshot diff contra baseline versionada `tests/visual/baseline-1440.png` no job `qa-visual` do CI (`scripts/qa-visual.mjs`, 3 viewports, overflow e console-zero no mesmo gate) (ESP-14, 22/12/2026) |
 | 9 | Performance | Motor O(1) sem I/O por consulta; demo estática sem recursos externos |
 | 10 | Carga | Rate limit por IP testado (429); sem estado compartilhado além do balde de limite |
 | 11 | Estresse | Tetos de corpo (413), faixas fechadas de entrada e faixas de valor/data e teto de resumo testados |
@@ -27,8 +27,8 @@ do programa (40 camadas) e baseline v2.24.
 | 18 | Secret scan | Gitleaks (histórico) + TruffleHog --results=verified,unknown + pre-commit + push protection |
 | 19 | Fuzz | Atheris 60 s no CI sobre o motor com entradas adversariais |
 | 20 | Pentest | N/A autenticado — sem login/dados (ASVS L1); testes adversariais cobrem a superfície pública |
-| 21 | Mutação | GAP nomeado: mutation testing do motor — dono mantenedor, prazo próximo ciclo |
-| 22 | Property-based | Invariantes no fuzz (limite após a transação, checklist não vazio); GAP nomeado: Hypothesis dedicado — dono mantenedor, prazo próximo ciclo |
+| 21 | Mutação | Mutação dirigida executando no CI: `scripts/mutation_check.py` + `mutation.config.json`, 3 mutantes de produção, score_break 100, restauração por hash (ver seção Elevação onda 3) (ESP-14, 22/12/2026) |
+| 22 | Property-based | Gerador com semente fixa em `tests/test_property_based.py` executando no CI (pytest): 400 casos por propriedade, limite de 80 dias, urgência só agrava com o tempo, análise antes da resposta, checklist sem duplicar, BRL preservando centavos (ESP-14, 22/12/2026) |
 | 23 | Snapshot | Resposta do cenário falso-advogado fixada por teste (limite 2027-02-28, R$ 2.500,00) |
 | 24 | Compatibilidade | Python 3.12; demo HTML/CSS/JS sem framework, testada em Chromium |
 | 25 | Dispositivo | Layout responsivo com grade fluida; sem sensores nem touch especial |
@@ -63,6 +63,7 @@ Scorecard, fuzz, socket, pre-commit, uptime, canary-trava).
 | Snapshot | `tests/snapshots/` conferido em `tests/test_elevacao_onda3.py` | verde |
 | Frescor de dados | `data/frescor.json` + `scripts/frescor_check.py` no CI e em `atualiza-dados.yml` (semanal); regras MED/Pix (Banco Central) | dentro da validade |
 
-Axe/visual/monolito com mudança de interface: **aguardando** — pausa de design de 16/12/2026; nenhuma mudança visual/interface nesta onda. Os GAPs dessas camadas seguem nomeados acima, sem alegação de fechamento.
-Os demais GAPs nomeados acima seguem abertos com dono/prazo (regra 23);
-nada aqui declara o repositório impecável.
+Registro da onda 3 (16/12/2026) superado: axe e visual executam no
+job `qa-visual` do CI e as linhas 7, 8, 21 e 22 foram fechadas em
+22/12/2026 (ESP-14, frente B2), linhas 7, 8 e 21 com evidência real
+já executando citada na linha e linha 22 com teste novo no CI.
