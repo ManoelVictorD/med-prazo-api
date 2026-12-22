@@ -10,7 +10,6 @@ preservando os centavos.
 
 from __future__ import annotations
 
-import random
 import re
 from datetime import date, timedelta
 
@@ -21,7 +20,31 @@ CASOS = 400
 GRAVIDADE = {"normal": 0, "alta": 1, "critica": 2, "vencido": 3}
 
 
-def _caso(rand: random.Random) -> dict:
+class Gerador:
+    """PRNG com semente (LCG) so para gerar casos de teste reproduziveis."""
+
+    def __init__(self, semente: int) -> None:
+        self._estado = semente & 0xFFFFFFFF
+
+    def _proximo(self) -> int:
+        self._estado = (self._estado * 1664525 + 1013904223) & 0xFFFFFFFF
+        return self._estado
+
+    def random(self) -> float:
+        return self._proximo() / 0x100000000
+
+    def randrange(self, *args: int) -> int:
+        inicio, fim = (0, args[0]) if len(args) == 1 else args
+        return inicio + self._proximo() % (fim - inicio)
+
+    def choice(self, opcoes):
+        return opcoes[self.randrange(len(opcoes))]
+
+    def uniform(self, inicio: float, fim: float) -> float:
+        return inicio + self.random() * (fim - inicio)
+
+
+def _caso(rand: Gerador) -> dict:
     transacao = date(2026, 1, 1) + timedelta(days=rand.randrange(700))
     referencia = transacao + timedelta(days=rand.randrange(0, 140))
     contestacao = None
@@ -37,7 +60,7 @@ def _caso(rand: random.Random) -> dict:
 
 
 def test_limite_e_dias_restantes_coerentes() -> None:
-    rand = random.Random(20261222)
+    rand = Gerador(20261222)
     for _ in range(CASOS):
         caso = _caso(rand)
         r = calcular_prazos(**caso)
@@ -58,7 +81,7 @@ def test_limite_e_dias_restantes_coerentes() -> None:
 
 
 def test_urgencia_so_agrava_com_o_tempo() -> None:
-    rand = random.Random(20261223)
+    rand = Gerador(20261223)
     for _ in range(CASOS):
         caso = _caso(rand)
         cedo = calcular_prazos(**caso)
@@ -78,7 +101,7 @@ def test_checklist_nao_vazio_sem_duplicar_para_todo_tipo() -> None:
 
 
 def test_formatar_brl_preserva_centavos() -> None:
-    rand = random.Random(20261224)
+    rand = Gerador(20261224)
     for _ in range(CASOS):
         centavos = rand.randrange(0, 100_000_001)
         texto = formatar_brl(centavos)
