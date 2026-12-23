@@ -135,7 +135,9 @@ async function iniciar() {
   carregando.setAttribute("role", "status");
   carregando.setAttribute("aria-busy", "true");
   carregando.textContent = "Carregando os prazos do MED…";
-  erro.before(carregando);
+  // Fora do fluxo: o aviso de carregamento nao empurra o formulario nem
+  // os paineis abaixo (CLS medido de 0,1525 em 1920px em 2026-12-23).
+  erro.closest(".painel").append(carregando);
   try {
     const resposta = await fetch("demo-data.json");
     if (!resposta.ok) throw new Error("dados indisponíveis");
@@ -149,7 +151,9 @@ async function iniciar() {
   $("versao-dados").textContent = dados.versao_dados;
   $("contador-tipos").textContent = String(dados.tipos_golpe.length);
   const seletor = $("tipo");
-  for (const tipo of dados.tipos_golpe) {
+  // Opcoes ja vem pre-renderizadas no HTML (sem salto de layout nem
+  // pagina vazia sem JavaScript); so popula se vierem ausentes.
+  if (seletor.options.length === 0) for (const tipo of dados.tipos_golpe) {
     const opcao = document.createElement("option");
     opcao.value = tipo.slug; opcao.textContent = tipo.nome;
     seletor.append(opcao);

@@ -62,3 +62,45 @@ comportamento e sem enfraquecer gate.
 | AUD-09 Cetico | PASSA | Log do job falhado lido; causa nomeada e corrigida na mesma passada |
 
 AUD PASSA — Onda H2, 2026-12-19.
+
+## AUD-04 CLS corrigido em 2026-12-23
+
+Entrada real medida: `demo/index.html`, o artefato que o workflow
+`pages.yml` publica no GitHub Pages (path `demo`, sem build). A captura
+ao vivo sob interceptacao apontou CLS de 0,157 em 1920px; a medicao
+local da mesma entrada reproduziu 0,1525 em 1920x1080.
+
+Causa (classe F103): o aviso de carregamento era inserido e removido
+no fluxo do formulario enquanto `demo-data.json` era buscado. Inserir
+empurrava o botao e o painel de prazos para baixo; remover puxava de
+volta. Em 1920px o painel deslocado ocupava grande parte da tela e o
+salto somou 0,1525, acima do teto de 0,1.
+
+Correcao: o aviso de carregamento flutua sobre o painel
+(`position: absolute`, fora do fluxo) e o estado inicial vem
+pre-renderizado no HTML (opcoes do seletor de tipo de golpe, contador
+de tipos, versao dos dados, selo de urgencia e recomendacao padrao),
+sem mudar identidade nem remover funcionalidade. Regressao nomeada
+pelo erro: `tests/test_cls_carregando_no_fluxo.py`.
+
+CLS por largura, antes e depois, medido localmente na entrada real
+(320, 390, 430, 768, 1024, 1280, 1440 e 1920px, celular paisagem
+844x390 e tablet paisagem 1024x768): 320: 0,0000 para 0,0000;
+390: 0,0001 para 0,0001; 430: 0,0001 para 0,0001; 768: 0,0269 para
+0,0000; 1024: 0,0001 para 0,0000; 1280: 0,0151 para 0,0000;
+1440: 0,0265 para 0,0000; 1920: 0,1525 para 0,0006; celular
+paisagem: 0,0000 para 0,0000; tablet paisagem: 0,0000 para 0,0000.
+Com atraso de 600ms em todos os recursos que nao sao o HTML, o maior
+CLS depois da correcao foi 0,0006.
+
+Re-verificacao: overflow horizontal zero nas 10 larguras; axe sem
+violacao critical ou serious em 390, 768 e 1440px (so `region`,
+moderate, pre-existente); console sem erro nas 10 larguras; conteudo
+presente sem JavaScript (2326 caracteres de texto, com opcoes,
+contador e versao pre-renderizados).
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-04 Acessibilidade/performance | PASSA | CLS maximo de 0,0006 nas 10 larguras apos a correcao, contra 0,1525 em 1920px antes; axe sem critical/serious; overflow zero |
+| AUD-05 Front-end/console | PASSA | Console sem erro nas 10 larguras; regressao `tests/test_cls_carregando_no_fluxo.py` verde |
+| AUD-09 Cetico | PASSA | Re-medicao independente com atraso de rede de 600ms confirmou CLS maximo de 0,0006 |

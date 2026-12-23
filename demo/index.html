@@ -28,7 +28,7 @@
   <div class="contadores" aria-label="Resumo das regras">
     <div><strong>80 dias</strong><span>para contestar</span></div>
     <div><strong>11 dias</strong><span>resposta do banco</span></div>
-    <div><strong id="contador-tipos">–</strong><span>tipos de golpe</span></div>
+    <div><strong id="contador-tipos">8</strong><span>tipos de golpe</span></div>
   </div>
 </header>
 
@@ -50,7 +50,16 @@
     <form id="formulario" novalidate>
       <label>Data do Pix <input id="data-transacao" type="date" required></label>
       <label>Valor (R$) <input id="valor" type="number" min="0.01" step="0.01" value="2500" required></label>
-      <label>Tipo de golpe <select id="tipo" required></select></label>
+      <label>Tipo de golpe <select id="tipo" required>
+          <option value="falso-advogado">Falso advogado / falsa custas</option>
+          <option value="loja-falsa">Loja falsa / compra que nunca chega</option>
+          <option value="falsa-central">Falsa central do banco</option>
+          <option value="falso-familiar">Falso familiar / WhatsApp clonado</option>
+          <option value="investimento-falso">Investimento falso / falsa plataforma</option>
+          <option value="boleto-ou-cobranca-falsa">Boleto / cobrança falsa</option>
+          <option value="coacao-ou-roubo">Coação, roubo ou celular tomado</option>
+          <option value="outro">Outro golpe / não sei classificar</option>
+        </select></label>
       <label>Data de hoje (referência) <input id="data-referencia" type="date" required></label>
       <label>Já contestou em (opcional) <input id="data-contestacao" type="date"></label>
       <label class="largo">Resumo dos fatos para o modelo (opcional, até 1000 caracteres)
@@ -63,7 +72,7 @@
 
   <section class="painel" aria-labelledby="titulo-resultado">
     <div class="painel-cabecalho"><h2 id="titulo-resultado">Prazos</h2>
-      <span id="selo-urgencia" class="urgencia"></span></div>
+      <span id="selo-urgencia" class="urgencia">urgência normal</span></div>
     <div class="linha-tempo" aria-hidden="true"><div id="barra-tempo"></div></div>
     <dl class="prazos">
       <div><dt>Contestar até (80 dias)</dt><dd id="prazo-limite">–</dd></div>
@@ -72,7 +81,7 @@
       <div><dt>Resposta de procedência até (+11 dias)</dt><dd id="prazo-resposta">–</dd></div>
       <div><dt>Contestação detalhada com anexos</dt><dd id="prazo-detalhada">–</dd></div>
     </dl>
-    <p id="recomendacao" class="recomendacao"></p>
+    <p id="recomendacao" class="recomendacao">Conteste hoje, no aplicativo do banco, na área Pix: cada dia de espera é saldo que pode sair da conta de destino antes do bloqueio.</p>
     <h3>Checklist de documentos <span id="checklist-progresso" class="progresso"></span></h3>
     <ul id="checklist" class="checklist"></ul>
     <h3>Modelo de descrição da contestação</h3>
@@ -98,7 +107,7 @@
     <code>/openapi.json</code> — ver o README do repositório.</p>
   </section>
 </main>
-<footer>med-prazo-api · dados <span id="versao-dados">–</span> · nenhum dado sai desta página</footer>
+<footer>med-prazo-api · dados <span id="versao-dados">2026.12.16-1</span> · nenhum dado sai desta página</footer>
 <script src="app.js"></script>
 <div class="sr-only" aria-live="polite" id="avisos"></div>
 </body>

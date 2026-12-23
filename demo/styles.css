@@ -1,4 +1,11 @@
-:root{--bordo:#7A1E2B;--bordo-escuro:#55131E;--dourado:#C98A1B;--musgo:#2F5D50;--papel:#FFF8EC;--tinta:#2B2118;--linha:#E4D5B8;--cartao:#FFFDF7}
+:root{
+--aviso-recuo:1.4rem;
+--aviso-recuo-mobile:1rem;
+--aviso-largura:16rem;
+--aviso-raio:.6rem;
+--aviso-preenchimento:.5rem .8rem;
+--aviso-sombra:0 .4rem 1.2rem rgba(85,19,30,.18);
+--bordo:#7A1E2B;--bordo-escuro:#55131E;--dourado:#C98A1B;--musgo:#2F5D50;--papel:#FFF8EC;--tinta:#2B2118;--linha:#E4D5B8;--cartao:#FFFDF7}
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--papel);color:var(--tinta);line-height:1.55}
 .topo{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.4rem clamp(1rem,4vw,3rem);background:linear-gradient(120deg,var(--bordo-escuro),var(--bordo) 60%,#8C2B3A);color:#FFF3DC}
@@ -52,8 +59,13 @@ table{display:block;max-width:100%;overflow-x:auto}
 section,article,main{max-width:100%;overflow-x:auto}
 *{min-width:0}
 
-/* Estados da UI (A95): carregando com skeleton de prazo, erro com recuperação. */
-.estado-carregando{font-weight:700}
+/* Estados da UI (A95): carregando com skeleton de prazo, erro com recuperação.
+   O aviso flutua sobre o painel (position absolute): inserir e remover no
+   fluxo empurrava botao e painel de prazos e gerava CLS de 0,1525 em
+   1920px (auditoria especializada 2026-12-23, AUD-04, classe F103). */
+.painel{position:relative}
+.estado-carregando{position:absolute;top:var(--aviso-recuo-mobile);right:var(--aviso-recuo);z-index:2;width:min(var(--aviso-largura),calc(100% - var(--aviso-recuo) - var(--aviso-recuo)));margin:0;padding:var(--aviso-preenchimento);background:var(--cartao);border:1px solid var(--dourado);border-radius:var(--aviso-raio);box-shadow:var(--aviso-sombra);font-weight:700}
+@media (max-width:640px){.estado-carregando{top:auto;bottom:var(--aviso-recuo-mobile);right:var(--aviso-recuo-mobile);left:var(--aviso-recuo-mobile);width:auto}}
 .estado-carregando::after{content:"";display:block;height:12px;margin-top:8px;border-radius:6px;background:linear-gradient(90deg,#e0e7ff 25%,#fef3c7 50%,#e0e7ff 75%);background-size:200% 100%;animation:brilho-med 1.4s ease-in-out infinite}
 @keyframes brilho-med{from{background-position:120% 0}to{background-position:-80% 0}}
 @media (prefers-reduced-motion: reduce){.estado-carregando::after{animation:none}}
