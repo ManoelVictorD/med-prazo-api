@@ -69,3 +69,31 @@ section,article,main{max-width:100%;overflow-x:auto}
 .estado-carregando::after{content:"";display:block;height:12px;margin-top:8px;border-radius:6px;background:linear-gradient(90deg,#e0e7ff 25%,#fef3c7 50%,#e0e7ff 75%);background-size:200% 100%;animation:brilho-med 1.4s ease-in-out infinite}
 @keyframes brilho-med{from{background-position:120% 0}to{background-position:-80% 0}}
 @media (prefers-reduced-motion: reduce){.estado-carregando::after{animation:none}}
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .cartao, .card, .painel, .regras, .checklist { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .erro, .urgencia { border: 2px solid Highlight; font-weight: bold; }
+  .recomendacao, .marca-obrigatorio { border: 2px dashed CanvasText; }
+  .selo { border: 1px solid CanvasText; }
+  .estado-carregando { border: 1px dashed CanvasText; }
+  .progresso { background: Highlight; border: 1px solid CanvasText; }
+  .faixa { border: 1px solid CanvasText; }
+  .checklist input[type='checkbox'] { accent-color: Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
