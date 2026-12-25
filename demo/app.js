@@ -61,7 +61,7 @@ function calcular() {
   $("prazo-resposta").textContent = br(resposta);
   $("prazo-detalhada").textContent = detalhadaVigente
     ? "vigente: descreva e anexe no pedido"
-    : "a partir de 01/03/2027 — já prepare texto e documentos";
+    : "a partir de 01/03/2027, já prepare texto e documentos";
   $("recomendacao").textContent = restantes < 0
     ? "O prazo de 80 dias do MED venceu. Procure mesmo assim o banco com reclamação formal, Procon e boletim de ocorrência."
     : contestacao
@@ -144,7 +144,7 @@ async function iniciar() {
     dados = await resposta.json();
   } catch {
     carregando.remove();
-    erro.textContent = "Erro: não foi possível carregar os dados do MED. Nenhum prazo é afirmado sem a base — recarregue a página para tentar de novo.";
+    erro.textContent = "Erro: não foi possível carregar os dados do MED. Nenhum prazo é afirmado sem a base, recarregue a página para tentar de novo.";
     return;
   }
   carregando.remove();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="med-prazo-api: prazos do MED do Pix (80 dias para contestar, análise em até 7 dias, resposta em até 11), checklist de documentos por tipo de golpe e modelo de contestação, com fonte e data.">
-<title>med-prazo-api — o prazo do MED, sem perder o dia</title>
+<title>med-prazo-api: o prazo do MED, sem perder o dia</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
@@ -22,7 +22,7 @@
     <span class="selo" aria-hidden="true">§</span>
     <div>
       <h1>med-prazo-api</h1>
-      <p>Caiu num golpe no Pix? O relógio do MED já está correndo — saiba exatamente até quando</p>
+      <p>Caiu num golpe no Pix? O relógio do MED já está correndo, saiba exatamente até quando</p>
     </div>
   </div>
   <div class="contadores" aria-label="Resumo das regras">
@@ -34,9 +34,9 @@
 
 <div class="faixa" role="note">
   <strong>Só 13,2% voltou:</strong> de R$ 6,5 bilhões aceitos em contestação
-  (jan–out/2026), apenas 13,2% retornou pelo MED. Quem contesta tarde ou sem
+  (jan a out/2026), apenas 13,2% retornou pelo MED. Quem contesta tarde ou sem
   documento perde o saldo bloqueável. Esta página calcula os prazos e monta o
-  checklist — <strong>só no seu navegador</strong>, nada é enviado nem gravado.
+  checklist, <strong>só no seu navegador</strong>, nada é enviado nem gravado.
 </div>
 
 <main id="conteudo">
@@ -75,11 +75,11 @@
       <span id="selo-urgencia" class="urgencia">urgência normal</span></div>
     <div class="linha-tempo" aria-hidden="true"><div id="barra-tempo"></div></div>
     <dl class="prazos">
-      <div><dt>Contestar até (80 dias)</dt><dd id="prazo-limite">–</dd></div>
-      <div><dt>Dias restantes</dt><dd id="prazo-restantes">–</dd></div>
-      <div><dt>Análise dos bancos recebedores até (+7 dias)</dt><dd id="prazo-analise">–</dd></div>
-      <div><dt>Resposta de procedência até (+11 dias)</dt><dd id="prazo-resposta">–</dd></div>
-      <div><dt>Contestação detalhada com anexos</dt><dd id="prazo-detalhada">–</dd></div>
+      <div><dt>Contestar até (80 dias)</dt><dd id="prazo-limite">-</dd></div>
+      <div><dt>Dias restantes</dt><dd id="prazo-restantes">-</dd></div>
+      <div><dt>Análise dos bancos recebedores até (+7 dias)</dt><dd id="prazo-analise">-</dd></div>
+      <div><dt>Resposta de procedência até (+11 dias)</dt><dd id="prazo-resposta">-</dd></div>
+      <div><dt>Contestação detalhada com anexos</dt><dd id="prazo-detalhada">-</dd></div>
     </dl>
     <p id="recomendacao" class="recomendacao">Conteste hoje, no aplicativo do banco, na área Pix: cada dia de espera é saldo que pode sair da conta de destino antes do bloqueio.</p>
     <h3>Checklist de documentos <span id="checklist-progresso" class="progresso"></span></h3>
@@ -95,16 +95,16 @@
   <section class="painel" aria-labelledby="titulo-regras">
     <div class="painel-cabecalho"><h2 id="titulo-regras">Regras com fonte e data</h2></div>
     <ul class="regras">
-      <li><strong>80 dias</strong> da transação para pedir a devolução pelo MED. <span>Banco Central — atualização das regras do Pix, 03/09/2026.</span></li>
-      <li><strong>Até 7 dias corridos</strong> de análise dos bancos que receberam o dinheiro. <span>Banco Central — Guia do MED.</span></li>
-      <li><strong>Até 11 dias</strong> da contestação para a instituição informar a procedência e os próximos passos. <span>Banco Central — 03/09/2026.</span></li>
-      <li><strong>01/03/2027:</strong> contestação detalhada com descrição e anexo de documentos no próprio pedido. <span>Banco Central — 03/09/2026.</span></li>
+      <li><strong>80 dias</strong> da transação para pedir a devolução pelo MED. <span>Banco Central, atualização das regras do Pix, 03/09/2026.</span></li>
+      <li><strong>Até 7 dias corridos</strong> de análise dos bancos que receberam o dinheiro. <span>Banco Central, Guia do MED.</span></li>
+      <li><strong>Até 11 dias</strong> da contestação para a instituição informar a procedência e os próximos passos. <span>Banco Central, 03/09/2026.</span></li>
+      <li><strong>01/03/2027:</strong> contestação detalhada com descrição e anexo de documentos no próprio pedido. <span>Banco Central, 03/09/2026.</span></li>
       <li>A devolução é limitada ao <strong>saldo bloqueável</strong> nas contas rastreadas: contestar no primeiro dia preserva esse saldo.</li>
     </ul>
     <p class="nota">Orientação prática, não é o banco nem o Banco Central: a contestação é feita
     no aplicativo ou no atendimento da sua instituição. API livre em
     <code>GET /v1/prazos</code>, <code>POST /v1/webhook/vencimento</code> e OpenAPI em
-    <code>/openapi.json</code> — ver o README do repositório.</p>
+    <code>/openapi.json</code>, ver o README do repositório.</p>
   </section>
 </main>
 <footer>med-prazo-api · dados <span id="versao-dados">2026.12.16-1</span> · nenhum dado sai desta página</footer>
