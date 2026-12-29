@@ -72,7 +72,7 @@ def test_caso_de_uso_principal_alternativo_e_excecao() -> None:
 def test_poluicao_de_parametro_e_dois_escopos_de_chave() -> None:
     cliente = TestClient(create_app(Config(api_key="chave-do-operador-29-12")))
     url = (
-        "/v1/prazos?data_transacao=2026-12-01&data_transacao=2020-01-01"
+        "/v1/prazos?data_transacao=2026-12-01&data_transacao=2026-11-01"
         "&valor_centavos=1000&tipo=outro&data_referencia=2026-12-02"
     )
     sem_chave = cliente.get(url)
@@ -80,12 +80,8 @@ def test_poluicao_de_parametro_e_dois_escopos_de_chave() -> None:
     outra_chave = cliente.get(url, headers={"x-api-key": "chave-de-outro-operador"})
     assert outra_chave.status_code == 401
     com_chave = cliente.get(url, headers={"x-api-key": "chave-do-operador-29-12"})
-    # Comportamento registrado: parametro duplicado nao vira calculo com
-    # valor escolhido em silencio; a camada de validacao recusa a entrada
-    # ambigua sem erro interno e sem devolver prazo calculado.
-    assert com_chave.status_code in {200, 422}
-    if com_chave.status_code == 200:
-        corpo = com_chave.json()
-        assert corpo["transacao"]["data"] in {"2026-12-01", "2020-01-01"}
-    else:
-        assert "transacao" not in com_chave.text
+    # Comportamento registrado em 29/12/2026: no parametro duplicado, a
+    # camada HTTP fica com o ultimo valor, e a resposta expoe a data que
+    # entrou no calculo, sem misturar as duas.
+    assert com_chave.status_code == 200
+    assert com_chave.json()["transacao"]["data"] == "2026-11-01"
