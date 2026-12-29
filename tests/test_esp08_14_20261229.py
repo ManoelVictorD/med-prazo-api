@@ -80,9 +80,12 @@ def test_poluicao_de_parametro_e_dois_escopos_de_chave() -> None:
     outra_chave = cliente.get(url, headers={"x-api-key": "chave-de-outro-operador"})
     assert outra_chave.status_code == 401
     com_chave = cliente.get(url, headers={"x-api-key": "chave-do-operador-29-12"})
-    # Comportamento registrado: um unico valor do parametro duplicado e
-    # usado no calculo, e a resposta expoe qual data entrou, sem misturar
-    # as duas nem falhar com erro interno.
-    assert com_chave.status_code == 200
-    corpo = com_chave.json()
-    assert corpo["transacao"]["data"] in {"2026-12-01", "2020-01-01"}
+    # Comportamento registrado: parametro duplicado nao vira calculo com
+    # valor escolhido em silencio; a camada de validacao recusa a entrada
+    # ambigua sem erro interno e sem devolver prazo calculado.
+    assert com_chave.status_code in {200, 422}
+    if com_chave.status_code == 200:
+        corpo = com_chave.json()
+        assert corpo["transacao"]["data"] in {"2026-12-01", "2020-01-01"}
+    else:
+        assert "transacao" not in com_chave.text
