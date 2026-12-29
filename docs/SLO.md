@@ -7,3 +7,16 @@
 - **Recuperação:** rollback pela release anterior (docs/ROLLBACK.md);
   dado local do usuário não é tocado pela recuperação.
 - **Revisão:** SLO e orçamento revistos a cada rotação de especialistas.
+
+## Capacidade da API de prazos (29/12/2026, A190 e A192)
+
+Capacidade pelos tetos medidos do código: limite por IP configurável com
+padrão de 120 consultas por minuto, memória de baldes limitada a 10.000
+chaves com poda, corpo máximo padrão de 65.536 bytes e cálculo sem banco nem
+fila, de modo que saturação devolve 429 sem degradar quem já entrou. A
+corrida paralela de 29/12/2026 prova que o teto por IP é exato sob rajada.
+Perda de uma instância não perde dado, porque nada é persistido; a margem
+para pico é subir réplica sem estado, decisão registrada aqui em vez de
+número de demanda inventado, pois não há telemetria de uso coletada. Não há
+manifesto Kubernetes no repositório, buscado em 29/12/2026, logo
+PodDisruptionBudget é N/A até existir carga replicada declarada.

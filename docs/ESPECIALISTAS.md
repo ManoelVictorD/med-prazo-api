@@ -104,3 +104,24 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `401acfe62a53af60ce0
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `58a6fc7f2c54eca3ec36a77104f23b9bf7c8b18f` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Prazos do MED sob ESP-08 a ESP-14, 29/12/2026
+
+Base `a267935e23d66a71d6532be8fca4139c483744d5` relida no remoto. É a API
+desta lista com vítima do outro lado, e a passada tratou prazo, limite e
+relato com esse peso.
+
+ESP-08 N/A e ESP-09 N/A: sem Electron, sem firmware e sem dispositivo,
+buscado no repositório inteiro. ESP-10 PASSA: capacidade em `docs/SLO.md`
+pelos tetos de limite por IP, baldes com memória limitada e corpo máximo,
+com margem de réplica sem estado registrada sem inventar demanda, e
+orçamento de pods N/A sem manifesto Kubernetes. ESP-11 PASSA: corrida de
+40 fios contra teto de 10 por IP para exata, e parâmetro duplicado na
+consulta de prazos tem comportamento registrado em teste, primeiro valor
+vencendo com a data usada visível na resposta. ESP-12 PASSA: chave de um
+operador não abre a API configurada com outra, ausência de chave recebe
+401, e a release tem verificação em `SECURITY.md`; objeto de usuário não
+existe, porque nada é persistido por pessoa. ESP-13 PASSA: retenção zero do
+relato e fundamentação de impacto em `PRIVACY.md`. ESP-14 PASSA: caso de
+uso da vítima dentro do prazo, fluxo alternativo perto do limite e exceção
+de valor zero e tipo inventado, em `tests/test_esp08_14_20261229.py`.

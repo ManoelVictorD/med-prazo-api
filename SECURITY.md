@@ -29,3 +29,12 @@ se desejado.
   roda 100% no navegador.
 - Demonstração web: CSP restritiva, sem recursos externos, console silencioso.
 - Resposta a incidente documentada em docs/INCIDENT-RESPONSE.md.
+
+## Integridade da API publicada (29/12/2026, SSDF PS.2)
+
+Release por tag SemVer com `sbom.spdx.json` atestado no workflow. Quem
+implanta confere antes de subir:
+`gh attestation verify sbom.spdx.json --repo ManoelVictorD/med-prazo-api`.
+Atestação inválida bloqueia a implantação. Revisão periódica do processo de
+assinatura na rotação de especialistas, incluindo permissões do workflow e
+o segredo de webhook, que nunca entra no artefato.
