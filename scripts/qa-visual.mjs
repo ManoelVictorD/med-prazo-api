@@ -136,8 +136,10 @@ async function esperaChave(page) {
 }
 
 async function estabiliza(page) {
-  await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}html{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}" }).catch(() => {});
-  await page.evaluate(() => document.fonts.ready).catch(() => {});
+  await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}html{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}" })
+    .catch((e) => console.warn(`aviso qa-visual: estilo de estabilização não entrou (${e.message}); a captura pode oscilar e a comparação decide`));
+  await page.evaluate(() => document.fonts.ready)
+    .catch((e) => console.warn(`aviso qa-visual: fontes não confirmaram prontidão (${e.message})`));
   await page.waitForTimeout(200);
 }
 
@@ -202,7 +204,8 @@ async function executaPassos(page, passos = []) {
 
 async function assertTextoVisivel(page, texto, rotulo) {
   // Esperar o texto aparecer (montagem/recuperação assíncrona) até 10 s.
-  await page.waitForFunction((t) => document.body && document.body.innerText.includes(t), texto, { timeout: 10000 }).catch(() => {});
+  await page.waitForFunction((t) => document.body && document.body.innerText.includes(t), texto, { timeout: 10000 })
+    .catch((e) => console.warn(`aviso qa-visual: texto esperado não apareceu na espera (${e.message}); a leitura seguinte reprova se faltar`));
   const ok = await page.evaluate((t) => {
     const els = [...document.querySelectorAll("body *")];
     return els.some((el) => el.children.length === 0 && el.textContent.includes(t)
@@ -284,7 +287,8 @@ try {
     await page.waitForFunction((s) => {
       const el = document.querySelector(s);
       return !el || el.getClientRects().length === 0 || getComputedStyle(el).display === "none" || el.hidden;
-    }, seletor, { timeout: 15000 }).catch(() => {});
+    }, seletor, { timeout: 15000 })
+    .catch((e) => console.warn(`aviso qa-visual: elemento não sumiu na espera (${e.message}); a checagem seguinte decide`));
     const sumiu = await page.evaluate((s) => {
       const el = document.querySelector(s);
       return !el || el.getClientRects().length === 0 || getComputedStyle(el).display === "none" || el.hidden;
@@ -314,7 +318,8 @@ try {
       const script = estados.erro.initScript.trim();
       await page.addInitScript(script.startsWith("()") ? `(${script})()` : script);
     }
-    await page.goto(url, { waitUntil: "load", timeout: 30000 }).catch(() => {});
+    await page.goto(url, { waitUntil: "load", timeout: 30000 })
+    .catch((e) => console.warn(`aviso qa-visual: navegação do estado de erro não concluiu (${e.message})`));
     await page.waitForTimeout(cfg.settleMs ?? 700);
     if (estados.erro.steps) await executaPassos(page, estados.erro.steps);
     await page.waitForTimeout(400);

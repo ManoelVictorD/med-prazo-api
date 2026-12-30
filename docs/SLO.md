@@ -20,3 +20,7 @@ para pico é subir réplica sem estado, decisão registrada aqui em vez de
 número de demanda inventado, pois não há telemetria de uso coletada. Não há
 manifesto Kubernetes no repositório, buscado em 29/12/2026, logo
 PodDisruptionBudget é N/A até existir carga replicada declarada.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Aqui, pessoa só é chamada quando urgência, ação possível e impacto visível coincidem. Urgência é prazo, limite de contestação ou documento exigido saindo errado para quem ainda pode agir hoje. Ação possível é quem atender conseguir corrigir a regra, suspender a resposta ou avisar quem consome a API antes do vencimento real. Impacto visível é a vítima ou o sistema dela recebendo data que não existe no regulamento e planejando em cima dela. Webhook atrasado sem prazo errado, demonstração fora do ar e captura visual divergente não acordam ninguém; são ocorrência registrada, porque não consomem o dia de quem foi golpeado.

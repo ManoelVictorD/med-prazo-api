@@ -125,3 +125,9 @@ existe, porque nada é persistido por pessoa. ESP-13 PASSA: retenção zero do
 relato e fundamentação de impacto em `PRIVACY.md`. ESP-14 PASSA: caso de
 uso da vítima dentro do prazo, fluxo alternativo perto do limite e exceção
 de valor zero e tipo inventado, em `tests/test_esp08_14_20261229.py`.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Matriz: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
+
+Quem consulta esta API está contando dia para contestar golpe no Pix; prazo errado para mais faz a vítima perder a janela do MED achando que ainda tem tempo. ESP-16 já passava, com título descritivo na página de demonstração, conferido. ESP-15 é N/A nomeado com busca executada: nenhum `img`, `picture`, fundo raster ou `new Image` de conteúdo na demonstração; o PNG existente é baseline visual de teste. ESP-17 converteu cinco esperas da QA visual em avisos nomeados, estilo de estabilização, fontes, texto esperado, elemento que deveria sumir e navegação do estado de erro, e declarou o arquivo ilegível do `check-links.py`. ESP-18 completou o `.env.example` que já existia com `MED_DADOS`, navegador e capturas da QA e `CI`, sem tocar nos valores de exemplo já presentes nem expor chave; o `.gitignore` já protegia `.env` com exceção do exemplo. As variáveis de limite e corpo máximo já estavam documentadas e foram conferidas contra `config.py`, incluindo a leitura indireta por nome. ESP-19 já estava conforme no workflow próprio: só `pull_request`, `fail-on-severity: high`, action por SHA completo. ESP-21 é N/A nomeado após busca: sem treino, inferência ou modelo; prazo e checklist saem de regra determinística sobre data, valor e tipo de golpe.
