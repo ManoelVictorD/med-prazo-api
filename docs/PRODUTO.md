@@ -145,3 +145,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha da fintech que explica o MED à vítima: cálculo entregue (prazos das etapas, prazos e checklist por tipo de golpe, prazos, checklist e modelo de contestação), aviso de vencimento (nenhum, webhook assinado por etapa, webhook assinado com confirmação de leitura), regra aplicada (regra vigente na data do golpe, regra vigente e contestação detalhada de 01/03/2027 quando cabível), preço por mil consultas ao mês (três faixas em reais, da gratuita com limite à hospedada com webhook). Cada tarefa apresenta três pacotes de integração e a opção de seguir explicando o MED sem prazo calculado, que é o estado atual de quem atende vítima. A escolha entre pacotes separa o valor do checklist do valor do webhook, e onde o preço por mil consultas empurra de volta para a explicação manual. Desenho declarado sem amostra coletada. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: contestação detalhada vigente a partir de 01/03/2027, com o ramo antigo removido quando a regra nova estiver vigente e provada. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: prazos de cada etapa do MED calculados a partir de data, valor e tipo do golpe, com regra, fonte e data em cada resposta da API.
+Should have, importante e esperado, mas o prazo não quebra sem ele: checklist de documentos por tipo de golpe e modelo de descrição da contestação gerados junto do cálculo.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: webhook assinado avisando o vencimento de cada etapa para o sistema de quem atende a vítima.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: protocolo da contestação no banco, dado da vítima persistido e promessa de devolução, porque calcular prazo não é decidir o caso.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| exemplos de integração por linguagem para quem chama a API | 700 | 1 | 90% | 1 | 630 | exemplo pronto encurta a integração de conta digital e serviço de ajuda |
+| simulação da contestação detalhada antes de 01/03/2027 | 650 | 2 | 90% | 2 | 585 | quem atende vítima precisa ensaiar a regra nova antes dela valer |
+| webhook assinado de vencimento por etapa do MED | 500 | 3 | 80% | 3 | 400 | prazo calculado que ninguém lembra de olhar perde para o calendário da etapa |
+| resposta de erro com a etapa e o prazo calculados para depuração | 380 | 1 | 90% | 1 | 342 | erro que mostra a etapa acelera o suporte de quem integrou |
+| calendário de feriados bancários por praça no cálculo | 420 | 2 | 60% | 3 | 168 | feriado local empurra prazo e hoje depende de quem chama declarar |
+
+Ordenação resultante: 1º exemplos de integração por linguagem para quem chama a API (630); 2º simulação da contestação detalhada antes de 01/03/2027 (585); 3º webhook assinado de vencimento por etapa do MED (400); 4º resposta de erro com a etapa e o prazo calculados para depuração (342); 5º calendário de feriados bancários por praça no cálculo (168). Limiar de corte deste ciclo: RICE de pelo menos 371; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: Vítima de golpe do Pix contestando dentro do prazo de cada etapa do MED, com documento certo para o tipo de golpe e sem promessa de devolução.
+Resultados-chave: (1) linha de base hoje, cálculo de prazos com checklist e modelo entregues, sem webhook de vencimento; meta, webhook assinado entregue ou registrado como fora do ciclo com a razão escrita, antes de 01/03/2027. (2) linha de base hoje, nenhuma contagem publicada de casos de prazo conferidos; meta, contagem publicada cobrindo golpe em fim de semana, feriado empurrando etapa e virada da contestação detalhada, 100% com fonte e data. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e nenhum dado de vítima persistido.
+Sem telemetria de chamadas hoje, o OKR mede prazo provado e igualdade entre canais, nunca devolução inventada. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: sofrer o golpe e perceber o Pix saindo, abrir a contestação com data, valor e tipo, juntar o documento do tipo de golpe, acompanhar o prazo de cada etapa e saber o que fazer quando uma etapa vencer. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: cálculo dos prazos com checklist do tipo de golpe a partir de data, valor e tipo, porque é o menor pacote que já tira a vítima do escuro.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte soma o modelo de descrição e a simulação da regra de 01/03/2027; depois entra o webhook de vencimento, que acompanha etapas já calculadas e não faz sentido antes delas. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.
